@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Completa de Python</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos personalizados */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Ocultar todos los temas por defecto */
+        .topic-content {
+            display: none;
+        }
+        /* Mostrar el primer tema por defecto */
+        #topic-if {
+            display: block;
+        }
+        /* Estilo para el enlace de navegación activo */
+        .nav-link.active {
+            background-color: #eef2ff; /* indigo-50 */
+            color: #4f46e5; /* indigo-600 */
+            font-weight: 600;
+        }
+        /* Estilos para los cuestionarios */
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+        .quiz-question p {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .quiz-option {
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        /* Colores para resultados del cuestionario */
+        .correct-answer {
+            color: #16a34a; /* green-600 */
+        }
+        .wrong-answer {
+            color: #dc2626; /* red-600 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+    <div class="flex">
+        <!-- Barra Lateral de Navegación -->
+        <aside class="w-64 h-screen fixed top-0 left-0 bg-white shadow-lg p-6 overflow-y-auto">
+            <h1 class="text-2xl font-bold text-indigo-700 mb-8">PythonTotal</h1>
+            <nav>
+                <ul class="space-y-2">
+                    <li><a href="#" class="nav-link active" onclick="showTopic(event, 'topic-if')">If</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-if-else')">If-Else</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-if-elif-else')">If-Elif-Else</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-for')">Ciclo For</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-while')">Ciclo While</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-listas')">Listas</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-funciones')">Funciones</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-matplotlib')">Matplotlib</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-pandas')">Pandas</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-tkinter')">Tkinter</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-poo')">POO</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-mysql-crear')">MySQL: Crear BD</a></li>
+                    <li><a href="#" class="nav-link" onclick="showTopic(event, 'topic-mysql-conectar')">MySQL: Conectar Python</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="ml-64 p-10 w-full">
+            
+            <!-- ========= TEMA: IF ========= -->
+            <div id="topic-if" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">Declaración Condicional 'if'</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        La declaración <code>if</code> (que significa "si" en inglés) es la estructura de control más fundamental. Permite que un programa tome decisiones.
+                    </p>
+                    <p class="mb-4">
+                        Su sintaxis es simple: se escribe la palabra <code>if</code>, seguida de una condición (una expresión que evalúa a verdadero, <code>True</code>, o falso, <code>False</code>), y termina con dos puntos (<code>:</code>).
+                    </p>
+                    <p class="mb-4">
+                        Si la condición es <code>True</code>, el bloque de código indentado (con sangría) que sigue se ejecutará. Si la condición es <code>False</code>, el bloque de código se omitirá y el programa continuará con la siguiente línea después del bloque.
+                    </p>
+                    <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 rounded-md mb-4">
+                        <strong>¡Importante!</strong> La indentación (usualmente 4 espacios) es obligatoria en Python. Así es como Python sabe qué código pertenece al bloque <code>if</code>.
+                    </div>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Veamos un ejemplo de cómo comprobar si un número es positivo.</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+# Definimos una variable
+edad = 20
+
+# Usamos if para comprobar si la persona es mayor de edad
+if edad >= 18:
+    print("Eres mayor de edad.")
+    print("Puedes votar.")
+
+# Esta línea se ejecuta siempre, esté o no dentro del if
+print("Fin del programa.")
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado (si edad = 20):</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
+Eres mayor de edad.
+Puedes votar.
+Fin del programa.
+                    </pre>
+                    <p class="mt-4"><strong>Resultado (si cambiaras edad = 15):</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
+Fin del programa.
+                    </pre>
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Escribe un programa que defina una variable <code>temperatura</code> con un valor numérico (por ejemplo, <code>28</code>). Luego, usa una declaración <code>if</code> para que imprima el mensaje "¡Qué calor!" solo si la temperatura es mayor a 25.</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'if'</h3>
+                    <form id="quiz-if" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Para qué se utiliza la declaración <code>if</code> en Python?</p>
+                            <label class="quiz-option"><input type="radio" name="if-q1" value="a"> Para repetir un bloque de código.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q1" value="b"> Para ejecutar un bloque de código solo si una condición es verdadera.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q1" value="c"> Para definir una función.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q1" value="d"> Para almacenar un valor en una variable.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. ¿Qué símbolo debe ir al final de la línea de una declaración <code>if</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="if-q2" value="a"> Un punto y coma (<code>;</code>)</label>
+                            <label class="quiz-option"><input type="radio" name="if-q2" value="b"> Un punto (<code>.</code>)</label>
+                            <label class="quiz-option"><input type="radio" name="if-q2" value="c"> Dos puntos (<code>:</code>)</label>
+                            <label class="quiz-option"><input type="radio" name="if-q2" value="d"> Un signo de interrogación (<code>?</code>)</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. ¿Cómo sabe Python qué código pertenece al bloque <code>if</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="if-q3" value="a"> Por el uso de llaves <code>{ }</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q3" value="b"> Por la indentación (sangría).</label>
+                            <label class="quiz-option"><input type="radio" name="if-q3" value="c"> Por la palabra clave <code>ENDIF</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q3" value="d"> Todo el código después del <code>if</code> pertenece al bloque.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. ¿Qué imprimirá el siguiente código? <code>x = 5 \nif x > 10: \n    print("Hola") \nprint("Adiós")</code></p>
+                            <label class="quiz-option"><input type="radio" name="if-q4" value="a"> Hola</label>
+                            <label class="quiz-option"><input type="radio" name="if-q4" value="b"> Adiós</label>
+                            <label class="quiz-option"><input type="radio" name="if-q4" value="c"> Hola \nAdiós</label>
+                            <label class="quiz-option"><input type="radio" name="if-q4" value="d"> No imprimirá nada.</label>
+                        </div>
+                        
+                        <div class="quiz-question">
+                            <p>5. ¿Qué imprimirá el siguiente código? <code>x = 20 \nif x > 10: \n    print("Hola") \nprint("Adiós")</code></p>
+                            <label class="quiz-option"><input type="radio" name="if-q5" value="a"> Hola</label>
+                            <label class="quiz-option"><input type="radio" name="if-q5" value="b"> Adiós</label>
+                            <label class="quiz-option"><input type="radio" name="if-q5" value="c"> Hola \nAdiós</label>
+                            <label class="quiz-option"><input type="radio" name="if-q5" value="d"> No imprimirá nada.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. ¿Cuál de las siguientes es una condición booleana válida?</p>
+                            <label class="quiz-option"><input type="radio" name="if-q6" value="a"> <code>edad = 18</code></label>
+                            <label class="quiz-option"><input type="radio" name="if-q6" value="b"> <code>edad == 18</code></label>
+                            <label class="quiz-option"><input type="radio" name="if-q6" value="c"> <code>edad</code></label>
+                            <label class="quiz-option"><input type="radio" name="if-q6" value="d"> <code>18</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. ¿Qué significa el operador <code>==</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="if-q7" value="a"> Asignación (guardar un valor).</label>
+                            <label class="quiz-option"><input type="radio" name="if-q7" value="b"> Comparación (igual a).</label>
+                            <label class="quiz-option"><input type="radio" name="if-q7" value="c"> Mayor que.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q7" value="d"> Diferente de.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. Si la condición de un <code>if</code> es <code>False</code>, ¿qué sucede?</p>
+                            <label class="quiz-option"><input type="radio" name="if-q8" value="a"> El programa se detiene con un error.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q8" value="b"> El bloque de código indentado se ejecuta.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q8" value="c"> El bloque de código indentado se omite.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q8" value="d"> El programa pide al usuario una nueva condición.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. ¿Cuál es un valor booleano que representa "verdadero"?</p>
+                            <label class="quiz-option"><input type="radio" name="if-q9" value="a"> <code>true</code> (minúscula)</label>
+                            <label class="quiz-option"><input type="radio" name="if-q9" value="b"> <code>"True"</code> (string)</label>
+                            <label class="quiz-option"><input type="radio" name="if-q9" value="c"> <code>1</code></label>
+                            <label class="quiz-option"><input type="radio" name="if-q9" value="d"> <code>True</code> (mayúscula inicial)</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Se puede tener un <code>if</code> dentro de otro <code>if</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="if-q10" value="a"> Sí, se llama <code>if</code> anidado.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q10" value="b"> No, Python no lo permite.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q10" value="c"> Solo si usas la palabra clave <code>elif</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-q10" value="d"> Solo en funciones.</label>
+                        </div>
+
+                        <button type="button" onclick="checkQuiz('if')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-if" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+
+            <!-- ========= TEMA: IF-ELSE ========= -->
+            <div id="topic-if-else" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">Declaración Condicional 'if-else'</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        La estructura <code>if-else</code> ("si... si no...") es una expansión del <code>if</code>. Proporciona un bloque de código alternativo que se ejecutará si la condición del <code>if</code> es <code>False</code>.
+                    </p>
+                    <p class="mb-4">
+                        La sintaxis es:
+                        1.  Un bloque <code>if</code>, como ya lo vimos.
+                        2.  Seguido de una palabra clave <code>else</code> al mismo nivel de indentación que el <code>if</code>, terminada con dos puntos (<code>:</code>).
+                        3.  Un bloque de código indentado debajo del <code>else</code>.
+                    </p>
+                    <p class="mb-4">
+                        El programa ejecutará <strong>uno y solo uno</strong> de los bloques: el bloque <code>if</code> si la condición es <code>True</code>, o el bloque <code>else</code> si la condición es <code>False</code>.
+                    </p>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Continuando con el ejemplo de la edad, ahora daremos un mensaje si no es mayor de edad.</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+# Definimos una variable
+edad = 15
+
+# Usamos if-else para dar una respuesta para ambos casos
+if edad >= 18:
+    print("Eres mayor de edad.")
+    print("Puedes votar.")
+else:
+    print("Eres menor de edad.")
+    print("Aún no puedes votar.")
+
+# Esta línea se ejecuta siempre
+print("Fin del programa.")
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado (si edad = 15):</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
+Eres menor de edad.
+Aún no puedes votar.
+Fin del programa.
+                    </pre>
+                    <p class="mt-4"><strong>Resultado (si cambiaras edad = 20):</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
+Eres mayor de edad.
+Puedes votar.
+Fin del programa.
+                    </pre>
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Define una variable <code>numero</code> con un valor entero. Escribe un programa con <code>if-else</code> que imprima "Es un número par" si el número es divisible por 2, o "Es un número impar" si no lo es. (Pista: usa el operador módulo <code>%</code>. <code>numero % 2 == 0</code> es <code>True</code> si es par).</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'if-else'</h3>
+                    <form id="quiz-if-else" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Cuándo se ejecuta el bloque de código debajo de <code>else</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="if-else-q1" value="a"> Siempre.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q1" value="b"> Cuando la condición del <code>if</code> es <code>True</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q1" value="c"> Cuando la condición del <code>if</code> es <code>False</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q1" value="d"> Nunca.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. ¿Es posible que se ejecuten tanto el bloque <code>if</code> como el bloque <code>else</code> en una misma comprobación?</p>
+                            <label class="quiz-option"><input type="radio" name="if-else-q2" value="a"> Sí, si ambas condiciones son verdaderas.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q2" value="b"> No, es mutuamente excluyente.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q2" value="c"> Sí, si la condición es compleja.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q2" value="d"> Solo si hay un error.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. ¿Qué imprimirá el siguiente código? <code>x = 10 \nif x < 10: \n    print("A") \nelse: \n    print("B")</code></p>
+                            <label class="quiz-option"><input type="radio" name="if-else-q3" value="a"> A</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q3" value="b"> B</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q3" value="c"> A \nB</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q3" value="d"> Nada.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. ¿Puede un <code>else</code> existir sin un <code>if</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="if-else-q4" value="a"> Sí, es común.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q4" value="b"> No, siempre debe ir precedido por un <code>if</code> (o <code>elif</code>).</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q4" value="c"> Sí, pero se usa la palabra <code>otherwise</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q4" value="d"> Solo dentro de bucles.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. ¿Qué imprimirá el código? <code>llueve = True \nif llueve: \n    print("Lleva paraguas") \nelse: \n    print("Disfruta el sol")</code></p>
+                            <label class="quiz-option"><input type="radio" name="if-else-q5" value="a"> Lleva paraguas</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q5" value="b"> Disfruta el sol</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q5" value="c"> No imprimirá nada.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q5" value="d"> Dará un error.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. ¿Qué símbolo va al final de la declaración <code>else</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="if-else-q6" value="a"> No lleva nada.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q6" value="b"> Un punto y coma (<code>;</code>)</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q6" value="c"> Dos puntos (<code>:</code>)</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q6" value="d"> Un punto (<code>.</code>)</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. La palabra <code>else</code> debe estar...</p>
+                            <label class="quiz-option"><input type="radio" name="if-else-q7" value="a"> ...al mismo nivel de indentación que el <code>if</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q7" value="b"> ...indentada dentro del bloque <code>if</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q7" value="c"> ...al principio del script.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q7" value="d"> ...en la misma línea que el <code>if</code>.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. ¿Qué imprimirá? <code>nota = 7 \nif nota > 5: \n    print("Aprobado") \nelse: \n    print("Reprobado")</code></p>
+                            <label class="quiz-option"><input type="radio" name="if-else-q8" value="a"> Aprobado</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q8" value="b"> Reprobado</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q8" value="c"> Aprobado \nReprobado</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q8" value="d"> Nada.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. ¿Qué imprimirá? <code>nota = 4 \nif nota > 5: \n    print("Aprobado") \nelse: \n    print("Reprobado")</code></p>
+                            <label class="quiz-option"><input type="radio" name="if-else-q9" value="a"> Aprobado</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q9" value="b"> Reprobado</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q9" value="c"> Aprobado \nReprobado</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q9" value="d"> Nada.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Para qué es útil la estructura <code>if-else</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="if-else-q10" value="a"> Solo para repetir código.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q10" value="b"> Para manejar dos posibles caminos (o bifurcaciones) basados en una condición.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q10" value="c"> Para crear variables.</label>
+                            <label class="quiz-option"><input type="radio" name="if-else-q10" value="d"> Para importar librerías.</label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('if-else')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-if-else" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+
+            <!-- ========= TEMA: IF-ELIF-ELSE ========= -->
+            <div id="topic-if-elif-else" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">Declaración 'if-elif-else'</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        La estructura <code>if-elif-else</code> nos permite manejar múltiples condiciones mutuamente excluyentes. <code>elif</code> es una abreviatura de "else if".
+                    </p>
+                    <p class="mb-4">
+                        El flujo funciona así:
+                        1.  Se comprueba la condición del <code>if</code>. Si es <code>True</code>, se ejecuta su bloque y se salta el resto.
+                        2.  Si es <code>False</code>, se comprueba la condición del primer <code>elif</code>. Si es <code>True</code>, se ejecuta su bloque y se salta el resto.
+                        3.  Se pueden tener tantos bloques <code>elif</code> como sea necesario.
+                        4.  Si todas las condiciones anteriores son <code>False</code>, el bloque <code>else</code> (que es opcional) se ejecutará.
+                    </p>
+                    <p class="mb-4">
+                        Solo uno de los bloques (<code>if</code>, <code>elif</code>, o <code>else</code>) se ejecutará.
+                    </p>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Clasificar una calificación numérica.</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+nota = 85
+
+if nota >= 90:
+    print("Calificación: A")
+elif nota >= 80:
+    print("Calificación: B")
+elif nota >= 70:
+    print("Calificación: C")
+elif nota >= 60:
+    print("Calificación: D")
+else:
+    print("Calificación: F")
+
+print("Fin de la revisión.")
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado (si nota = 85):</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
+Calificación: B
+Fin de la revisión.
+                    </pre>
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Define una variable <code>numero</code>. Escribe un programa que imprima "Positivo" si el número es mayor que 0, "Negativo" si es menor que 0, o "Cero" si es exactamente 0.</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'if-elif-else'</h3>
+                    <form id="quiz-if-elif-else" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Para qué se usa <code>elif</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q1" value="a"> Para finalizar un bloque <code>if</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q1" value="b"> Para comprobar una segunda condición si la primera (<code>if</code>) es falsa.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q1" value="c"> Es un sinónimo de <code>else</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q1" value="d"> Para crear un <code>if</code> anidado.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. ¿Cuántos bloques <code>elif</code> puede tener una estructura?</p>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q2" value="a"> Solo uno.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q2" value="b"> Ninguno.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q2" value="c"> Tantos como sea necesario.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q2" value="d"> Máximo dos.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. ¿Cuántos bloques <code>else</code> puede tener una estructura?</p>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q3" value="a"> Tantos como <code>elif</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q3" value="b"> Uno al principio.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q3" value="c"> Máximo uno, al final.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q3" value="d"> Ninguno.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. ¿Es obligatorio el bloque <code>else</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q4" value="a"> Sí, siempre se debe incluir.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q4" value="b"> No, es opcional.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q4" value="c"> Solo es obligatorio si hay un <code>elif</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q4" value="d"> Solo es obligatorio si no hay <code>elif</code>.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. Código: <code>x = 5 \nif x > 10: print("A") \nelif x > 3: print("B") \nelse: print("C")</code>. ¿Resultado?</p>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q5" value="a"> A</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q5" value="b"> B</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q5" value="c"> C</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q5" value="d"> B y C</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. Código: <code>x = 20 \nif x > 10: print("A") \nelif x > 3: print("B") \nelse: print("C")</code>. ¿Resultado?</p>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q6" value="a"> A</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q6" value="b"> B</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q6" value="c"> A y B</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q6" value="d"> C</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. Código: <code>x = 0 \nif x > 10: print("A") \nelif x > 3: print("B") \nelse: print("C")</code>. ¿Resultado?</p>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q7" value="a"> A</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q7" value="b"> B</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q7" value="c"> C</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q7" value="d"> Nada.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. ¿Cuál es el orden de evaluación correcto?</p>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q8" value="a"> <code>else</code>, <code>elif</code>, <code>if</code></label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q8" value="b"> <code>if</code>, <code>else</code>, <code>elif</code></label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q8" value="c"> <code>if</code>, todos los <code>elif</code> en orden, <code>else</code></label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q8" value="d"> Todos se evalúan al mismo tiempo.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. ¿Qué significa <code>elif</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q9" value="a"> "else if" (si no, si...)</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q9" value="b"> "elevated if" (if elevado)</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q9" value="c"> "final if" (if final)</label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q9" value="d"> "else life" (otra vida)</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Qué sintaxis es correcta?</p>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q10" value="a"> <code>if x > 0:</code></label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q10" value="b"> <code>elif x < 0:</code></label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q10" value="c"> <code>else:</code></label>
+                            <label class="quiz-option"><input type="radio" name="if-elif-else-q10" value="d"> Todas las anteriores son correctas.</label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('if-elif-else')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-if-elif-else" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+            
+            <!-- ========= TEMA: FOR ========= -->
+            <div id="topic-for" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">Ciclo 'for'</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        El ciclo <code>for</code> (bucle "para") se utiliza para iterar sobre una secuencia de elementos. Una secuencia puede ser una lista, una tupla, un diccionario, un conjunto o una cadena (string).
+                    </p>
+                    <p class="mb-4">
+                        La sintaxis es <code>for variable in secuencia:</code>. En cada iteración, la <code>variable</code> tomará el valor del siguiente elemento en la <code>secuencia</code>.
+                    </p>
+                    <p class="mb-4">
+                        Es muy común usar <code>for</code> con la función <code>range()</code>, que genera una secuencia de números.
+                        Por ejemplo, <code>range(5)</code> genera los números 0, 1, 2, 3, 4.
+                    </p>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Iterar sobre una lista de frutas e iterar usando <code>range()</code>.</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+# Iterar sobre una lista
+frutas = ["manzana", "banana", "cereza"]
+print("Mis frutas:")
+for fruta in frutas:
+    print(fruta)
+
+# Iterar con range()
+print("\nNúmeros del 0 al 3:")
+for numero in range(4):
+    print(numero)
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado:</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
+Mis frutas:
+manzana
+banana
+cereza
+
+Números del 0 al 3:
+0
+1
+2
+3
+                    </pre>
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Crea una lista de números <code>[1, 2, 3, 4, 5]</code>. Usa un ciclo <code>for</code> para calcular la suma de todos los números en la lista e imprimir el resultado total. (Pista: necesitarás una variable <code>total = 0</code> antes del bucle).</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'Ciclo for'</h3>
+                    <form id="quiz-for" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Cuál es el propósito principal de un ciclo <code>for</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="for-q1" value="a"> Tomar decisiones (como <code>if</code>).</label>
+                            <label class="quiz-option"><input type="radio" name="for-q1" value="b"> Iterar (recorrer) sobre los elementos de una secuencia.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q1" value="c"> Definir una función.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q1" value="d"> Detener el programa.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. ¿Qué valores genera <code>range(3)</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="for-q2" value="a"> 1, 2, 3</label>
+                            <label class="quiz-option"><input type="radio" name="for-q2" value="b"> 0, 1, 2</label>
+                            <label class="quiz-option"><input type="radio" name="for-q2" value="c"> 3</label>
+                            <label class="quiz-option"><input type="radio" name="for-q2" value="d"> 0, 1, 2, 3</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. Código: <code>for letra in "Hola": print(letra)</code>. ¿Resultado?</p>
+                            <label class="quiz-option"><input type="radio" name="for-q3" value="a"> Hola</label>
+                            <label class="quiz-option"><input type="radio" name="for-q3" value="b"> H \no \nl \na (en líneas separadas)</label>
+                            <label class="quiz-option"><input type="radio" name="for-q3" value="c"> "Hola"</label>
+                            <label class="quiz-option"><input type="radio" name="for-q3" value="d"> Error.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. ¿Cómo se llama la variable <code>f</code> en <code>for f in ["a", "b"]:</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="for-q4" value="a"> Variable de iteración (o iterador).</label>
+                            <label class="quiz-option"><input type="radio" name="for-q4" value="b"> La secuencia.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q4" value="c"> El índice.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q4" value="d"> Una función.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. ¿Qué hace la palabra clave <code>break</code> dentro de un bucle?</p>
+                            <label class="quiz-option"><input type="radio" name="for-q5" value="a"> Omite la iteración actual y continúa con la siguiente.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q5" value="b"> Causa un error.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q5" value="c"> Sale del bucle inmediatamente.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q5" value="d"> Pausa el bucle.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. ¿Qué hace la palabra clave <code>continue</code> dentro de un bucle?</p>
+                            <label class="quiz-option"><input type="radio" name="for-q6" value="a"> Omite el resto del código en la iteración actual y pasa a la siguiente.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q6" value="b"> Sale del bucle.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q6" value="c"> Detiene el programa.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q6" value="d"> Reinicia el bucle desde el principio.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. ¿Qué valores genera <code>range(1, 5)</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="for-q7" value="a"> 1, 2, 3, 4, 5</label>
+                            <label class="quiz-option"><input type="radio" name="for-q7" value="b"> 1, 2, 3, 4</label>
+                            <label class="quiz-option"><input type="radio" name="for-q7" value="c"> 0, 1, 2, 3, 4</label>
+                            <label class="quiz-option"><input type="radio" name="for-q7" value="d"> 5</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. ¿Qué valores genera <code>range(0, 10, 2)</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="for-q8" value="a"> 0, 1, 2, 3, 4, 5, 6, 7, 8, 9</label>
+                            <label class="quiz-option"><input type="radio" name="for-q8" value="b"> 2, 4, 6, 8, 10</label>
+                            <label class="quiz-option"><input type="radio" name="for-q8" value="c"> 0, 2, 4, 6, 8</label>
+                            <label class="quiz-option"><input type="radio" name="for-q8" value="d"> 0, 2, 4, 6, 8, 10</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. ¿Se puede usar <code>else</code> con un ciclo <code>for</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="for-q9" value="a"> Sí, el bloque <code>else</code> se ejecuta si el bucle termina normalmente (sin un <code>break</code>).</label>
+                            <label class="quiz-option"><input type="radio" name="for-q9" value="b"> No, <code>else</code> solo se usa con <code>if</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q9" value="c"> Sí, el bloque <code>else</code> se ejecuta en cada iteración.</label>
+                            <label class="quiz-option"><input type="radio" name="for-q9" value="d"> Sí, el bloque <code>else</code> se ejecuta si el bucle se rompe con <code>break</code>.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Cuántas veces imprimirá "x" el código: <code>for i in range(2): print("x")</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="for-q10" value="a"> 1</label>
+                            <label class="quiz-option"><input type="radio" name="for-q10" value="b"> 2</label>
+                            <label class="quiz-option"><input type="radio" name="for-q10" value="c"> 3</label>
+                            <label class="quiz-option"><input type="radio" name="for-q10" value="d"> 0</label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('for')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-for" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+            
+            <!-- ========= TEMA: WHILE ========= -->
+            <div id="topic-while" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">Ciclo 'while'</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        El ciclo <code>while</code> (bucle "mientras") se utiliza para ejecutar un bloque de código repetidamente <strong>mientras</strong> una condición sea <code>True</code>.
+                    </p>
+                    <p class="mb-4">
+                        La sintaxis es <code>while condicion:</code>. El bucle comprobará la condición antes de cada iteración. Si es <code>True</code>, ejecuta el bloque. Si es <code>False</code>, el bucle termina.
+                    </p>
+                    <p class="mb-4">
+                        Es fundamental que algo dentro del bucle <code>while</code> eventualmente haga que la condición sea <code>False</code>. De lo contrario, se creará un <strong>bucle infinito</strong>.
+                    </p>
+                    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-md mb-4">
+                        <strong>¡Cuidado!</strong> Asegúrate de que tu condición de <code>while</code> pueda terminar. Si escribes <code>while i < 5:</code>, ¡recuerda incrementar <code>i</code> (<code>i += 1</code>) dentro del bucle!
+                    </div>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Usar un <code>while</code> para contar de 0 a 4.</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+# Inicializamos una variable contador
+contador = 0
+
+print("Contando con while:")
+while contador < 5:
+    print(contador)
+    contador += 1  # ¡Esta línea es crucial! Incrementa el contador.
+
+print("Fin del bucle.")
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado:</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
+Contando con while:
+0
+1
+2
+3
+4
+Fin del bucle.
+                    </pre>
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Escribe un programa que use un bucle <code>while</code> para imprimir los números del 10 al 1 (en orden descendente). Empieza con <code>numero = 10</code> y resta 1 en cada iteración, parando cuando el número sea 0.</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'Ciclo while'</h3>
+                    <form id="quiz-while" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Bajo qué circunstancia se ejecuta un bucle <code>while</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="while-q1" value="a"> Un número fijo de veces.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q1" value="b"> Mientras una condición sea <code>True</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q1" value="c"> Mientras una condición sea <code>False</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q1" value="d"> Una sola vez.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. ¿Qué es un bucle infinito?</p>
+                            <label class="quiz-option"><input type="radio" name="while-q2" value="a"> Un bucle que se ejecuta 1000 veces.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q2" value="b"> Un bucle <code>for</code> muy largo.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q2" value="c"> Un bucle <code>while</code> cuya condición nunca se vuelve <code>False</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q2" value="d"> Un error de sintaxis.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. Código: <code>i = 5 \nwhile i < 5: \n    print("Hola")</code>. ¿Resultado?</p>
+                            <label class="quiz-option"><input type="radio" name="while-q3" value="a"> "Hola" (infinitas veces).</label>
+                            <label class="quiz-option"><input type="radio" name="while-q3" value="b"> "Hola" (una vez).</label>
+                            <label class="quiz-option"><input type="radio" name="while-q3" value="c"> No imprime nada.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q3" value="d"> Error.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. Código: <code>i = 0 \nwhile i < 3: \n    print(i) \n    i += 1</code>. ¿Resultado?</p>
+                            <label class="quiz-option"><input type="radio" name="while-q4" value="a"> 0, 1, 2 (en líneas separadas)</label>
+                            <label class="quiz-option"><input type="radio" name="while-q4" value="b"> 1, 2, 3 (en líneas separadas)</label>
+                            <label class="quiz-option"><input type="radio" name="while-q4" value="c"> 0, 1, 2, 3 (en líneas separadas)</label>
+                            <label class="quiz-option"><input type="radio" name="while-q4" value="d"> 3</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. ¿Cuál es la principal diferencia entre <code>for</code> y <code>while</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="while-q5" value="a"> <code>for</code> es más rápido que <code>while</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q5" value="b"> <code>for</code> itera sobre secuencias; <code>while</code> repite basado en una condición.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q5" value="c"> <code>while</code> no puede tener <code>break</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q5" value="d"> No hay diferencia, son intercambiables.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. Código: <code>while True: \n    # ... \n    if condicion_salida: \n        break</code>. ¿Qué hace <code>break</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="while-q6" value="a"> Termina la iteración actual.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q6" value="b"> Termina el bucle <code>while</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q6" value="c"> Causa un error.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q6" value="d"> Pausa el programa.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. ¿Qué significa <code>i += 1</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="while-q7" value="a"> <code>i = i + 1</code> (incrementar <code>i</code> en 1)</label>
+                            <label class="quiz-option"><input type="radio" name="while-q7" value="b"> <code>i = 1</code> (asignar 1 a <code>i</code>)</label>
+                            <label class="quiz-option"><input type="radio" name="while-q7" value="c"> <code>i = i + i</code></label>
+                            <label class="quiz-option"><input type="radio" name="while-q7" value="d"> Comprobar si <code>i</code> es igual a 1.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. Código: <code>i = 0 \nwhile i < 3: \n    print(i)</code>. ¿Resultado?</p>
+                            <label class="quiz-option"><input type="radio" name="while-q8" value="a"> 0, 1, 2 (en líneas separadas)</label>
+                            <label class="quiz-option"><input type="radio" name="while-q8" value="b"> 0 (infinitas veces)</label>
+                            <label class="quiz-option"><input type="radio" name="while-q8" value="c"> No imprime nada.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q8" value="d"> Error.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. ¿Cuándo se comprueba la condición del <code>while</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="while-q9" value="a"> Solo al final del bucle.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q9" value="b"> Antes de cada iteración.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q9" value="c"> Solo al principio del bucle, una vez.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q9" value="d"> Nunca se comprueba.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Se puede usar <code>else</code> con un bucle <code>while</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="while-q10" value="a"> No, <code>else</code> solo es para <code>if</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q10" value="b"> Sí, el bloque <code>else</code> se ejecuta si el bucle se rompe con <code>break</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="while-q10" value="c"> Sí, el bloque <code>else</code> se ejecuta cuando la condición del <code>while</code> se vuelve <code>False</code> (si no se usó <code>break</code>).</label>
+                            <label class="quiz-option"><input type="radio" name="while-q10" value="d"> Sí, el bloque <code>else</code> se ejecuta en cada iteración.</label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('while')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-while" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+            
+            <!-- ========= TEMA: LISTAS ========= -->
+            <div id="topic-listas" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">Listas</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        Una <strong>lista</strong> es una colección de elementos que está ordenada y es <strong>mutable</strong> (se puede cambiar). Son uno de los tipos de datos más usados en Python.
+                    </p>
+                    <p class="mb-4">
+                        Se definen usando corchetes <code>[ ]</code>, con los elementos separados por comas.
+                    </p>
+                    <ul class="list-disc list-inside mb-4 pl-4 space-y-2">
+                        <li><strong>Acceder a elementos:</strong> Se usa el índice, que empieza en 0. <code>mi_lista[0]</code> es el primer elemento. <code>mi_lista[-1]</code> es el último.</li>
+                        <li><strong>Modificar:</strong> <code>mi_lista[0] = "nuevo_valor"</code></li>
+                        <li><strong>Añadir:</strong> <code>mi_lista.append("valor_final")</code> añade al final.</li>
+                        <li><strong>Eliminar:</strong> <code>mi_lista.remove("valor")</code> elimina la primera aparición de "valor". <code>mi_lista.pop(indice)</code> elimina por índice.</li>
+                        <li><strong>Longitud:</strong> <code>len(mi_lista)</code> devuelve cuántos elementos tiene.</li>
+                    </ul>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Operaciones básicas con una lista de compras.</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+# Crear una lista
+compras = ["manzanas", "leche", "pan"]
+print(f"Lista inicial: {compras}")
+
+# Acceder al primer elemento
+print(f"Primero: {compras[0]}")
+
+# Modificar el segundo elemento
+compras[1] = "leche de almendras"
+print(f"Modificada: {compras}")
+
+# Añadir un elemento al final
+compras.append("huevos")
+print(f"Añadido: {compras}")
+
+# Eliminar "pan"
+compras.remove("pan")
+print(f"Eliminado 'pan': {compras}")
+
+# Longitud de la lista
+print(f"Total de items: {len(compras)}")
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado:</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
+Lista inicial: ['manzanas', 'leche', 'pan']
+Primero: manzanas
+Modificada: ['manzanas', 'leche de almendras', 'pan']
+Añadido: ['manzanas', 'leche de almendras', 'pan', 'huevos']
+Eliminado 'pan': ['manzanas', 'leche de almendras', 'huevos']
+Total de items: 3
+                    </pre>
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Crea una lista vacía llamada <code>numeros</code>. Agrega los números 10, 20 y 30 usando el método <code>.append()</code>. Luego, modifica el primer elemento (el 10) para que sea 15. Finalmente, imprime la lista completa.</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'Listas'</h3>
+                    <form id="quiz-listas" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Cómo se define una lista vacía?</p>
+                            <label class="quiz-option"><input type="radio" name="listas-q1" value="a"> <code>{ }</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q1" value="b"> <code>( )</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q1" value="c"> <code>[ ]</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q1" value="d"> <code>""</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. Si <code>mi_lista = ["a", "b", "c"]</code>, ¿qué devuelve <code>mi_lista[0]</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="listas-q2" value="a"> "a"</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q2" value="b"> "b"</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q2" value="c"> "c"</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q2" value="d"> Error.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. Si <code>mi_lista = ["a", "b", "c"]</code>, ¿qué devuelve <code>mi_lista[-1]</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="listas-q3" value="a"> "a"</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q3" value="b"> "b"</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q3" value="c"> "c"</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q3" value="d"> Error.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. ¿Qué método se usa para agregar un elemento al final de una lista?</p>
+                            <label class="quiz-option"><input type="radio" name="listas-q4" value="a"> <code>.add()</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q4" value="b"> <code>.push()</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q4" value="c"> <code>.insert()</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q4" value="d"> <code>.append()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. ¿Qué significa que las listas son "mutables"?</p>
+                            <label class="quiz-option"><input type="radio" name="listas-q5" value="a"> Que no se pueden cambiar después de crearlas.</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q5" value="b"> Que se pueden modificar (agregar, eliminar, cambiar elementos).</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q5" value="c"> Que solo pueden contener números.</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q5" value="d"> Que están ordenadas.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. ¿Qué función devuelve el número de elementos en una lista?</p>
+                            <label class="quiz-option"><input type="radio" name="listas-q6" value="a"> <code>.size()</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q6" value="b"> <code>.length()</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q6" value="c"> <code>len()</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q6" value="d"> <code>.count()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. Código: <code>lista = [1, 2, 3] \nlista.append(4) \nprint(lista)</code>. ¿Resultado?</p>
+                            <label class="quiz-option"><input type="radio" name="listas-q7" value="a"> [1, 2, 3]</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q7" value="b"> [1, 2, 3, 4]</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q7" value="c"> [4, 1, 2, 3]</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q7" value="d"> Error.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. Código: <code>lista = [10, 20, 30] \nlista[1] = 25 \nprint(lista)</code>. ¿Resultado?</p>
+                            <label class="quiz-option"><input type="radio" name="listas-q8" value="a"> [10, 20, 30, 25]</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q8" value="b"> [10, 25, 30]</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q8" value="c"> [25, 20, 30]</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q8" value="d"> Error.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. ¿Qué método elimina la primera aparición de un valor específico?</p>
+                            <label class="quiz-option"><input type="radio" name="listas-q9" value="a"> <code>.pop()</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q9" value="b"> <code>.delete()</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q9" value="c"> <code>.remove()</code></label>
+                            <label class="quiz-option"><input type="radio" name="listas-q9" value="d"> <code>del</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Qué hace <code>mi_lista.pop(0)</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="listas-q10" value="a"> Elimina el último elemento.</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q10" value="b"> Elimina el primer elemento.</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q10" value="c"> Elimina el elemento con valor 0.</label>
+                            <label class="quiz-option"><input type="radio" name="listas-q10" value="d"> Agrega el 0 al principio.</label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('listas')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-listas" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+            
+            <!-- ========= TEMA: FUNCIONES ========= -->
+            <div id="topic-funciones" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">Funciones</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        Una <strong>función</strong> es un bloque de código reutilizable que realiza una tarea específica. Las funciones ayudan a organizar el código, hacerlo más legible y evitar la repetición.
+                    </p>
+                    <p class="mb-4">
+                        Se definen con la palabra clave <code>def</code>, seguida del nombre de la función, paréntesis <code>()</code> y dos puntos <code>:</code>.
+                    </p>
+                    <ul class="list-disc list-inside mb-4 pl-4 space-y-2">
+                        <li><strong>Parámetros:</strong> Son variables que se listan dentro de los paréntesis al definir la función. Son los datos que la función *recibe*.</li>
+                        <li><strong>Argumentos:</strong> Son los valores reales que se *pasan* a la función cuando se la llama.</li>
+                        <li><strong><code>return</code>:</strong> La palabra clave <code>return</code> se usa para "devolver" un valor desde la función. Si no hay <code>return</code>, la función devuelve automáticamente <code>None</code>.</li>
+                    </ul>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Definir y llamar a una función que suma dos números.</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+# 1. Definir la función
+# 'a' y 'b' son parámetros
+def sumar(a, b):
+    total = a + b
+    return total
+
+# 2. Llamar (invocar) la función
+# 5 y 3 son argumentos
+resultado = sumar(5, 3)
+
+print(f"El resultado es: {resultado}")
+
+# Otro ejemplo: una función sin return
+def saludar(nombre):
+    print(f"¡Hola, {nombre}!")
+
+saludar("Ana")
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado:</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
+El resultado es: 8
+¡Hola, Ana!
+                    </pre>
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Escribe una función llamada <code>es_mayor_de_edad</code> que tome un parámetro <code>edad</code>. La función debe devolver <code>True</code> si la edad es 18 o más, y <code>False</code> si es menor.</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'Funciones'</h3>
+                    <form id="quiz-funciones" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Qué palabra clave se usa para definir una función?</p>
+                            <label class="quiz-option"><input type="radio" name="funciones-q1" value="a"> <code>function</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q1" value="b"> <code>def</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q1" value="c"> <code>fun</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q1" value="d"> <code>define</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. Código: <code>def mi_func(): print("Hola")</code>. ¿Cómo se llama (invoca) esta función?</p>
+                            <label class="quiz-option"><input type="radio" name="funciones-q2" value="a"> <code>mi_func</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q2" value="b"> <code>mi_func()</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q2" value="c"> <code>def mi_func()</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q2" value="d"> <code>print(mi_func)</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. En <code>def saludar(nombre):</code>, ¿qué es <code>nombre</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="funciones-q3" value="a"> Un argumento.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q3" value="b"> Un parámetro.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q3" value="c"> Un valor de retorno.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q3" value="d"> Una variable global.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. En <code>saludar("Juan")</code>, ¿qué es <code>"Juan"</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="funciones-q4" value="a"> Un argumento.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q4" value="b"> Un parámetro.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q4" value="c"> Un tipo de dato.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q4" value="d"> Una función.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. ¿Qué palabra clave se usa para devolver un valor desde una función?</p>
+                            <label class="quiz-option"><input type="radio" name="funciones-q5" value="a"> <code>send</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q5" value="b"> <code>yield</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q5" value="c"> <code>return</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q5" value="d"> <code>give</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. Si una función no tiene una declaración <code>return</code>, ¿qué devuelve?</p>
+                            <label class="quiz-option"><input type="radio" name="funciones-q6" value="a"> <code>0</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q6" value="b"> <code>False</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q6" value="c"> <code>None</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q6" value="d"> Un error.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. ¿Cuál es el principal beneficio de usar funciones?</p>
+                            <label class="quiz-option"><input type="radio" name="funciones-q7" value="a"> Hacen que el código se ejecute más rápido.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q7" value="b"> Permiten reutilizar código y organizarlo mejor.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q7" value="c"> Son la única forma de usar la palabra <code>return</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q7" value="d"> Solo sirven para imprimir texto.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. Código: <code>def f(a=1): return a</code>. ¿Qué devuelve <code>f()</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="funciones-q8" value="a"> 1 (usa el valor por defecto)</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q8" value="b"> <code>a</code></label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q8" value="c"> Error, falta un argumento.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q8" value="d"> <code>None</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. Código: <code>def f(a=1): return a</code>. ¿Qué devuelve <code>f(5)</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="funciones-q9" value="a"> 1 (ignora el 5)</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q9" value="b"> 5 (usa el argumento proporcionado)</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q9" value="c"> 6 (1 + 5)</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q9" value="d"> Error.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Qué es una variable "local" en una función?</p>
+                            <label class="quiz-option"><input type="radio" name="funciones-q10" value="a"> Una variable que se puede usar en cualquier parte del programa.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q10" value="b"> Una variable definida dentro de la función, que solo existe allí.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q10" value="c"> Un sinónimo de parámetro.</label>
+                            <label class="quiz-option"><input type="radio" name="funciones-q10" value="d"> Una variable que siempre es 0.</label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('funciones')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-funciones" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+            
+            <!-- ========= TEMA: MATPLOTLIB ========= -->
+            <div id="topic-matplotlib" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">Matplotlib</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        <strong>Matplotlib</strong> es la biblioteca más popular en Python para crear visualizaciones de datos y gráficos estáticos, animados e interactivos.
+                    </p>
+                    <p class="mb-4">
+                        Generalmente, no se usa toda la biblioteca, sino el módulo <code>pyplot</code>, que proporciona una interfaz sencilla para crear gráficos. La convención es importarlo como <code>plt</code>:
+                        <br>
+                        <code>import matplotlib.pyplot as plt</code>
+                    </p>
+                    <p class="mb-4">
+                        El flujo de trabajo básico es:
+                        1.  Preparar tus datos (generalmente en listas).
+                        2.  Usar funciones de <code>plt</code> para crear el gráfico (ej. <code>plt.plot()</code> para líneas, <code>plt.bar()</code> para barras).
+                        3.  Añadir etiquetas, título, etc. (<code>plt.xlabel()</code>, <code>plt.ylabel()</code>, <code>plt.title()</code>).
+                        4.  Mostrar el gráfico con <code>plt.show()</code>.
+                    </p>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Crear un gráfico de líneas simple.</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+import matplotlib.pyplot as plt
+
+# 1. Preparar los datos
+dias = [1, 2, 3, 4, 5]
+temperaturas = [22, 24, 23, 25, 24]
+
+# 2. Crear el gráfico
+plt.plot(dias, temperaturas)
+
+# 3. Añadir etiquetas
+plt.title("Temperatura de la Semana")
+plt.xlabel("Día")
+plt.ylabel("Temperatura (°C)")
+
+# 4. Mostrar el gráfico
+plt.show()
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado:</strong></p>
+                    <p class="mb-4">(Se abrirá una ventana emergente mostrando un gráfico de líneas que conecta los puntos de temperatura por día).</p>
+                    <img src="https://placehold.co/600x400/e0e0e0/333333?text=Gráfico+de+Líneas+de+Matplotlib" alt="Ejemplo de gráfico de líneas" class="rounded-md shadow-md">
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Crea un gráfico de barras (<code>plt.bar()</code>) que muestre las ventas de tres productos: <code>productos = ['A', 'B', 'C']</code> y <code>ventas = [100, 150, 80]</code>. No olvides añadir un título y etiquetas para los ejes X e Y.</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'Matplotlib'</h3>
+                    <form id="quiz-matplotlib" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Para qué se usa Matplotlib?</p>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q1" value="a"> Para cálculos matemáticos complejos.</label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q1" value="b"> Para crear interfaces gráficas de usuario (GUI).</label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q1" value="c"> Para crear gráficos y visualizaciones de datos.</label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q1" value="d"> Para conectarse a bases de datos.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. ¿Cuál es la convención para importar el módulo <code>pyplot</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q2" value="a"> <code>import matplotlib as mpl</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q2" value="b"> <code>import matplotlib.pyplot as plt</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q2" value="c"> <code>import pyplot as p</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q2" value="d"> <code>import mpl</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. ¿Qué función se usa para mostrar el gráfico?</p>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q3" value="a"> <code>plt.display()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q3" value="b"> <code>plt.render()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q3" value="c"> <code>plt.show()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q3" value="d"> <code>plt.print()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. ¿Qué función se usa para crear un gráfico de líneas?</p>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q4" value="a"> <code>plt.plot()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q4" value="b"> <code>plt.line()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q4" value="c"> <code>plt.bar()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q4" value="d"> <code>plt.scatter()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. ¿Qué función se usa para crear un gráfico de barras?</p>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q5" value="a"> <code>plt.plot()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q5" value="b"> <code>plt.barh()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q5" value="c"> <code>plt.bar()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q5" value="d"> <code>plt.hist()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. ¿Qué función añade un título al gráfico?</p>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q6" value="a"> <code>plt.title()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q6" value="b"> <code>plt.header()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q6" value="c"> <code>plt.label()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q6" value="d"> <code>plt.name()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. ¿Qué función añade una etiqueta al eje X?</p>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q7" value="a"> <code>plt.label_x()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q7" value="b"> <code>plt.xlabel()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q7" value="c"> <code>plt.xtitle()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q7" value="d"> <code>plt.axis_x()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. ¿Y para añadir una etiqueta al eje Y?</p>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q8" value="a"> <code>plt.ylabel()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q8" value="b"> <code>plt.label_y()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q8" value="c"> <code>plt.ytitle()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q8" value="d"> <code>plt.axis_y()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. ¿Qué función se usa para un gráfico de dispersión (puntos)?</p>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q9" value="a"> <code>plt.plot()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q9" value="b"> <code>plt.points()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q9" value="c"> <code>plt.scatter()</code></label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q9" value="d"> <code>plt.dot()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Es Matplotlib la única biblioteca para graficar en Python?</p>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q10" value="a"> Sí, es la única que existe.</label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q10" value="b"> No, pero es la más fundamental. Existen otras como Seaborn y Plotly.</label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q10" value="c"> Sí, el resto son solo extensiones de Matplotlib.</label>
+                            <label class="quiz-option"><input type="radio" name="matplotlib-q10" value="d"> No, Matplotlib está obsoleta.</label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('matplotlib')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-matplotlib" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+            
+            <!-- ========= TEMA: PANDAS ========= -->
+            <div id="topic-pandas" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">Pandas</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        <strong>Pandas</strong> es una biblioteca esencial para el análisis y manipulación de datos en Python. Proporciona estructuras de datos rápidas, flexibles y potentes diseñadas para trabajar con datos "relacionales" o "etiquetados" (como tablas).
+                    </p>
+                    <p class="mb-4">
+                        Las dos estructuras de datos principales de Pandas son:
+                    </p>
+                    <ul class="list-disc list-inside mb-4 pl-4 space-y-2">
+                        <li><strong><code>Series</code>:</strong> Es un arreglo de una dimensión (como una columna de una tabla) capaz de almacenar cualquier tipo de dato (números, strings, etc.) con etiquetas (índice).</li>
+                        <li><strong><code>DataFrame</code>:</strong> Es una estructura de dos dimensiones (una tabla con filas y columnas) donde las columnas pueden ser de diferentes tipos. Es la estructura más usada en Pandas.</li>
+                    </ul>
+                    <p class="mb-4">
+                        La convención es importarlo como <code>pd</code>: <code>import pandas as pd</code>.
+                        <br>
+                        Una de las tareas más comunes es leer datos desde un archivo (como un CSV) a un DataFrame: <code>df = pd.read_csv("mi_archivo.csv")</code>.
+                    </p>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Crear un DataFrame a partir de un diccionario.</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+import pandas as pd
+
+# Datos en un diccionario
+data = {
+    'Nombre': ['Ana', 'Luis', 'Carlos', 'Maria'],
+    'Edad': [28, 34, 29, 42],
+    'Ciudad': ['Madrid', 'Barcelona', 'Madrid', 'Valencia']
+}
+
+# Crear un DataFrame
+df = pd.DataFrame(data)
+
+# Mostrar el DataFrame
+print("DataFrame completo:")
+print(df)
+
+# Mostrar solo la columna 'Nombre' (una Series)
+print("\nColumna 'Nombre':")
+print(df['Nombre'])
+
+# Mostrar las primeras 2 filas
+print("\nPrimeras 2 filas (head):")
+print(df.head(2))
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado:</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
+DataFrame completo:
+   Nombre  Edad     Ciudad
+0     Ana    28     Madrid
+1    Luis    34  Barcelona
+2  Carlos    29     Madrid
+3   Maria    42   Valencia
+
+Columna 'Nombre':
+0       Ana
+1      Luis
+2    Carlos
+3     Maria
+Name: Nombre, dtype: object
+
+Primeras 2 filas (head):
+  Nombre  Edad     Ciudad
+0    Ana    28     Madrid
+1   Luis    34  Barcelona
+                    </pre>
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Crea un DataFrame de Pandas con dos columnas: "Producto" (con valores ["Manzana", "Banana"]) y "Precio" (con valores [1.2, 0.8]). Después, imprime solo la columna "Producto".</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'Pandas'</h3>
+                    <form id="quiz-pandas" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Para qué se usa principalmente Pandas?</p>
+                            <label class="quiz-option"><input type="radio" name="pandas-q1" value="a"> Para crear gráficos 3D.</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q1" value="b"> Para análisis y manipulación de datos tabulados.</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q1" value="c"> Para desarrollo web.</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q1" value="d"> Para crear juegos.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. ¿Cuál es la convención para importar Pandas?</p>
+                            <label class="quiz-option"><input type="radio" name="pandas-q2" value="a"> <code>import pandas as p</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q2" value="b"> <code>import pandas</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q2" value="c"> <code>import pandas as pd</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q2" value="d"> <code>import pan</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. ¿Cuál es la estructura de datos 2D (tabla) principal de Pandas?</p>
+                            <label class="quiz-option"><input type="radio" name="pandas-q3" value="a"> <code>Series</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q3" value="b"> <code>List</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q3" value="c"> <code>Array</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q3" value="d"> <code>DataFrame</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. ¿Cuál es la estructura de datos 1D (columna) de Pandas?</p>
+                            <label class="quiz-option"><input type="radio" name="pandas-q4" value="a"> <code>Series</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q4" value="b"> <code>DataFrame</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q4" value="c"> <code>Column</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q4" value="d"> <code>Vector</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. ¿Qué función se usa para leer un archivo CSV?</p>
+                            <label class="quiz-option"><input type="radio" name="pandas-q5" value="a"> <code>pd.read_csv()</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q5" value="b"> <code>pd.open_csv()</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q5" value="c"> <code>pd.load_csv()</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q5" value="d"> <code>pd.csv_to_df()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. ¿Qué hace el método <code>df.head()</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="pandas-q6" value="a"> Muestra las últimas 5 filas por defecto.</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q6" value="b"> Muestra las primeras 5 filas por defecto.</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q6" value="c"> Muestra los nombres de las columnas.</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q6" value="d"> Muestra un resumen estadístico.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. ¿Qué hace el método <code>df.describe()</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="pandas-q7" value="a"> Muestra las primeras 5 filas.</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q7" value="b"> Muestra los tipos de datos de cada columna.</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q7" value="c"> Muestra un resumen estadístico (media, std, min, max, etc.).</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q7" value="d"> Muestra el número de filas y columnas.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. ¿Cómo se selecciona una sola columna llamada 'Edad' de un DataFrame <code>df</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="pandas-q8" value="a"> <code>df.Edad</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q8" value="b"> <code>df['Edad']</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q8" value="c"> Ambas A y B son correctas (generalmente).</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q8" value="d"> <code>df.get('Edad')</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. ¿Qué atributo te da el número de filas y columnas (ej. <code>(100, 5)</code>)?</p>
+                            <label class="quiz-option"><input type="radio" name="pandas-q9" value="a"> <code>df.shape</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q9" value="b"> <code>df.size</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q9" value="c"> <code>df.len</code></label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q9" value="d"> <code>df.dimensions</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Qué hace <code>df.dropna()</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="pandas-q10" value="a"> Elimina columnas duplicadas.</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q10" value="b"> Elimina filas (o columnas) que contienen valores nulos (NaN).</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q10" value="c"> Convierte todo a números.</label>
+                            <label class="quiz-option"><input type="radio" name="pandas-q10" value="d"> Elimina la primera fila.</label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('pandas')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-pandas" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+            
+            <!-- ========= TEMA: TKINTER ========= -->
+            <div id="topic-tkinter" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">Tkinter</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        <strong>Tkinter</strong> es la biblioteca estándar de Python para crear interfaces gráficas de usuario (GUI). "Estándar" significa que viene incluida con Python, por lo que no necesitas instalar nada.
+                    </p>
+                    <p class="mb-4">
+                        Permite crear aplicaciones de escritorio con ventanas, botones, campos de texto, etc.
+                    </p>
+                    <p class="mb-4">
+                        El proceso básico es:
+                        1.  Importar la biblioteca: <code>import tkinter as tk</code>.
+                        2.  Crear la ventana principal (raíz): <code>root = tk.Tk()</code>.
+                        3.  Crear "widgets" (como <code>tk.Label</code>, <code>tk.Button</code>, <code>tk.Entry</code>) y asignarlos a la ventana raíz.
+                        4.  Usar un "geometry manager" (como <code>.pack()</code>, <code>.grid()</code> o <code>.place()</code>) para posicionar los widgets.
+                        5.  Iniciar el bucle de eventos: <code>root.mainloop()</code>. Esta línea es crucial; mantiene la ventana abierta y receptiva.
+                    </p>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Una ventana simple con una etiqueta y un botón.</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+import tkinter as tk
+
+# 1. Crear la ventana principal
+root = tk.Tk()
+root.title("Mi Primera App")
+root.geometry("300x150") # Tamaño de la ventana
+
+# 2. Crear widgets
+etiqueta = tk.Label(root, text="¡Hola, Tkinter!")
+boton = tk.Button(root, text="Haz Clic")
+
+# 3. Posicionar los widgets
+etiqueta.pack(pady=20) # .pack() los apila verticalmente
+boton.pack()
+
+# 4. Iniciar el bucle de eventos
+root.mainloop()
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado:</strong></p>
+                    <p class="mb-4">(Se abrirá una pequeña ventana titulada "Mi Primera App" con un texto y un botón).</p>
+                    <img src="https://placehold.co/300x150/e0e0e0/333333?text=Ventana+de+Tkinter" alt="Ejemplo de ventana de Tkinter" class="rounded-md shadow-md">
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Crea una ventana de Tkinter que tenga un título "Ejercicio" y un solo widget: un botón (<code>tk.Button</code>) con el texto "Salir". Haz que la ventana se cierre al presionar el botón (Pista: usa <code>command=root.destroy</code> en el botón).</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'Tkinter'</h3>
+                    <form id="quiz-tkinter" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Qué es Tkinter?</p>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q1" value="a"> Una biblioteca de análisis de datos.</label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q1" value="b"> La biblioteca estándar de Python para GUI (Interfaces Gráficas).</label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q1" value="c"> Una biblioteca para desarrollo web.</label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q1" value="d"> Una biblioteca para graficar (como Matplotlib).</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. ¿Cómo se importa Tkinter (convención)?</p>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q2" value="a"> <code>import tkinter as tk</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q2" value="b"> <code>import tk</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q2" value="c"> <code>import tkinter</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q2" value="d"> <code>load tkinter</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. ¿Qué comando crea la ventana principal (raíz)?</p>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q3" value="a"> <code>root = tk.Window()</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q3" value="b"> <code>root = tk.Tk()</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q3" value="c"> <code>root = tk.Main()</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q3" value="d"> <code>root = tk.Root()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. ¿Qué comando mantiene la ventana abierta y esperando eventos?</p>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q4" value="a"> <code>root.wait()</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q4" value="b"> <code>root.start()</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q4" value="c"> <code>root.mainloop()</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q4" value="d"> <code>root.listen()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. ¿Qué widget se usa para mostrar texto estático?</p>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q5" value="a"> <code>tk.Button</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q5" value="b"> <code>tk.Text</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q5" value="c"> <code>tk.Label</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q5" value="d"> <code>tk.Entry</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. ¿Qué widget se usa para un botón cliqueable?</p>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q6" value="a"> <code>tk.Button</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q6" value="b"> <code>tk.Click</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q6" value="c"> <code>tk.Label</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q6" value="d"> <code>tk.Entry</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. ¿Qué widget se usa para que el usuario ingrese una sola línea de texto?</p>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q7" value="a"> <code>tk.Button</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q7" value="b"> <code>tk.Label</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q7" value="c"> <code>tk.Textbox</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q7" value="d"> <code>tk.Entry</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. ¿Cuál es un "geometry manager" (gestor de geometría) en Tkinter?</p>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q8" value="a"> <code>.pack()</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q8" value="b"> <code>.grid()</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q8" value="c"> <code>.place()</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q8" value="d"> Todos los anteriores.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. ¿Qué hace <code>.pack()</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q9" value="a"> Empaqueta el script en un archivo .exe.</label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q9" value="b"> Coloca los widgets en la ventana (generalmente apilados).</label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q9" value="c"> Cierra la ventana.</label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q9" value="d"> Importa la biblioteca.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Cómo se asigna una función (ej. <code>mi_funcion</code>) a un botón?</p>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q10" value="a"> <code>tk.Button(root, command=mi_funcion())</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q10" value="b"> <code>tk.Button(root, onclick=mi_funcion)</code></label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q10" value="c"> <code>tk.Button(root, command=mi_funcion)</code> (sin paréntesis)</label>
+                            <label class="quiz-option"><input type="radio" name="tkinter-q10" value="d"> <code>tk.Button(root, action=mi_funcion)</code></label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('tkinter')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-tkinter" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+            
+            <!-- ========= TEMA: POO ========= -->
+            <div id="topic-poo" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">Programación Orientada a Objetos (POO)</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        La <strong>Programación Orientada a Objetos (POO)</strong> es un paradigma de programación basado en el concepto de "objetos", que pueden contener datos (en forma de <strong>atributos</strong> o propiedades) y código (en forma de <strong>métodos</strong> o funciones).
+                    </p>
+                    <p class="mb-4">
+                        <strong>Clase (<code>class</code>):</strong> Es la plantilla o molde para crear objetos. Define las propiedades y comportamientos comunes.
+                    </p>
+                    <p class="mb-4">
+                        <strong>Objeto (Instancia):</strong> Es una instancia específica de una clase. Si <code>Coche</code> es la clase, <code>mi_coche_rojo</code> es un objeto.
+                    </p>
+                    <ul class="list-disc list-inside mb-4 pl-4 space-y-2">
+                        <li><strong><code>__init__</code> (Constructor):</strong> Es un método especial que se llama automáticamente cuando se crea un nuevo objeto. Se usa para inicializar los atributos del objeto.</li>
+                        <li><strong><code>self</code>:</strong> Es una variable que representa la instancia del objeto. Se usa dentro de la clase para referirse a los atributos y métodos del propio objeto (ej. <code>self.nombre</code>).</li>
+                    </ul>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Crear una clase <code>Perro</code> y dos objetos de esa clase.</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+# 1. Definir la plantilla (Clase)
+class Perro:
+    # 2. Constructor (inicializa atributos)
+    def __init__(self, nombre, raza):
+        self.nombre = nombre
+        self.raza = raza
+        print(f"Se ha creado un perro llamado {self.nombre}")
+
+    # 3. Método (comportamiento)
+    def ladrar(self):
+        print(f"{self.nombre} dice: ¡Guau!")
+
+# 4. Crear objetos (Instancias) de la clase
+perro1 = Perro("Fido", "Labrador")
+perro2 = Perro("Max", "Chihuahua")
+
+# 5. Llamar a sus métodos
+perro1.ladrar()
+perro2.ladrar()
+
+# Acceder a sus atributos
+print(f"La raza de {perro1.nombre} es {perro1.raza}")
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado:</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
+Se ha creado un perro llamado Fido
+Se ha creado un perro llamado Max
+Fido dice: ¡Guau!
+Max dice: ¡Guau!
+La raza de Fido es Labrador
+                    </pre>
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Crea una clase llamada <code>Rectangulo</code>. En el <code>__init__</code>, debe recibir <code>base</code> y <code>altura</code>. Crea un método llamado <code>calcular_area</code> que devuelva (<code>return</code>) la base multiplicada por la altura.</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'POO'</h3>
+                    <form id="quiz-poo" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Qué es una "clase" en POO?</p>
+                            <label class="quiz-option"><input type="radio" name="poo-q1" value="a"> Un objeto específico.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q1" value="b"> Una plantilla o molde para crear objetos.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q1" value="c"> Una función dentro de un objeto.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q1" value="d"> Un tipo de dato de Python, como una lista.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. ¿Qué es un "objeto"?</p>
+                            <label class="quiz-option"><input type="radio" name="poo-q2" value="a"> La plantilla.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q2" value="b"> La palabra clave <code>class</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q2" value="c"> Una instancia de una clase.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q2" value="d"> Un sinónimo de método.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. ¿Qué palabra clave se usa para definir una clase?</p>
+                            <label class="quiz-option"><input type="radio" name="poo-q3" value="a"> <code>def</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q3" value="b"> <code>object</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q3" value="c"> <code>class</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q3" value="d"> <code>new</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. ¿Qué nombre tiene el método "constructor" que se llama al crear un objeto?</p>
+                            <label class="quiz-option"><input type="radio" name="poo-q4" value="a"> <code>__construct__</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q4" value="b"> <code>__init__</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q4" value="c"> <code>__create__</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q4" value="d"> <code>__main__</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. ¿Qué representa la variable <code>self</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="poo-q5" value="a"> Es la clase padre.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q5" value="b"> Es una variable global.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q5" value="c"> Es una referencia a la instancia actual del objeto.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q5" value="d"> Es opcional y no tiene uso.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. En <code>class Coche: ...</code>, ¿cómo se crea un objeto?</p>
+                            <label class="quiz-option"><input type="radio" name="poo-q6" value="a"> <code>mi_coche = Coche()</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q6" value="b"> <code>mi_coche = Coche</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q6" value="c"> <code>Coche.mi_coche()</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q6" value="d"> <code>new Coche()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. ¿Qué es un "atributo"?</p>
+                            <label class="quiz-option"><input type="radio" name="poo-q7" value="a"> Una función dentro de una clase (un método).</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q7" value="b"> El nombre de la clase.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q7" value="c"> Un dato o variable que pertenece al objeto (ej. <code>self.nombre</code>).</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q7" value="d"> La palabra <code>self</code>.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. ¿Qué es un "método"?</p>
+                            <label class="quiz-option"><input type="radio" name="poo-q8" value="a"> Una función definida dentro de una clase.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q8" value="b"> Un dato o variable del objeto.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q8" value="c"> La creación de un objeto.</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q8" value="d"> La plantilla.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. Si <code>mi_coche = Coche("Rojo")</code>, y Coche tiene <code>self.color = color</code>, ¿cómo accedes al color?</p>
+                            <label class="quiz-option"><input type="radio" name="poo-q9" value="a"> <code>mi_coche.color</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q9" value="b"> <code>mi_coche.get_color()</code> (a menos que lo definas)</label>
+                            <label class="quiz-option"><input type="radio" name="poo-q9" value="c"> <code>Coche.color</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q9" value="d"> <code>mi_coche(color)</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Cuál es el primer parámetro de casi todos los métodos en una clase?</p>
+                            <label class="quiz-option"><input type="radio" name="poo-q10" value="a"> <code>self</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q10" value="b"> <code>__init__</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q10" value="c"> <code>class</code></label>
+                            <label class="quiz-option"><input type="radio" name="poo-q10" value="d"> No hay uno estándar.</label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('poo')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-poo" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+            
+            <!-- ========= TEMA: MYSQL CREAR ========= -->
+            <div id="topic-mysql-crear" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">MySQL: Crear Base de Datos</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría (SQL Básico)</h3>
+                    <p class="mb-4">
+                        Este tema se enfoca en <strong>SQL (Structured Query Language)</strong>, el lenguaje usado para interactuar con bases de datos como MySQL, no en Python directamente.
+                    </p>
+                    <p class="mb-4">
+                        Pasos básicos para crear una estructura:
+                    </p>
+                    <ul class="list-disc list-inside mb-4 pl-4 space-y-2">
+                        <li><strong><code>CREATE DATABASE nombre_bd;</code>:</strong> Crea una nueva base de datos (un contenedor para tus tablas).</li>
+                        <li><strong><code>USE nombre_bd;</code>:</strong> Selecciona la base de datos que quieres usar.</li>
+                        <li><strong><code>CREATE TABLE nombre_tabla (...);</code>:</strong> Crea una nueva tabla (como una hoja de cálculo) dentro de la base de datos.</li>
+                        <li><strong><code>INSERT INTO nombre_tabla (...) VALUES (...);</code>:</strong> Añade un nuevo registro (fila) a la tabla.</li>
+                    </ul>
+                    <p class="mb-4">
+                        Al definir columnas en <code>CREATE TABLE</code>, debes especificar tipos de datos comunes como <code>INT</code> (número entero), <code>VARCHAR(100)</code> (texto hasta 100 caracteres), <code>DECIMAL(10, 2)</code> (número decimal) o <code>DATE</code> (fecha).
+                        <br>
+                        <code>PRIMARY KEY</code> se usa para identificar un campo único (como un <code>id</code>).
+                    </p>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo (Código SQL)</h3>
+                    <p class="mb-4">Comandos SQL para crear una base de datos de una tienda y una tabla de "usuarios".</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-sql">
+-- 1. Crear la base de datos
+CREATE DATABASE mi_tienda;
+
+-- 2. Seleccionar la base de datos
+USE mi_tienda;
+
+-- 3. Crear una tabla de usuarios
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    fecha_registro DATE
+);
+
+-- 4. Insertar un usuario
+INSERT INTO usuarios (nombre, email, fecha_registro) 
+VALUES ('Juan Perez', 'juan@correo.com', '2025-01-10');
+
+-- 5. Ver los datos
+SELECT * FROM usuarios;
+                    </code></pre>
+                    <p class="mt-4"><strong>Resultado (del <code>SELECT</code>):</strong></p>
+                    <pre class="bg-gray-800 text-white p-4 rounded-md">
++----+-------------+-------------------+------------------+
+| id | nombre      | email             | fecha_registro   |
++----+-------------+-------------------+------------------+
+| 1  | Juan Perez  | juan@correo.com   | 2025-01-10       |
++----+-------------+-------------------+------------------+
+                    </pre>
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Escribe el comando SQL (solo el <code>CREATE TABLE</code>) para crear una tabla llamada <code>productos</code> con dos columnas: <code>id</code> (que sea <code>INT</code> y <code>PRIMARY KEY</code>) y <code>nombre</code> (que sea <code>VARCHAR(50)</code>).</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'MySQL: Crear BD'</h3>
+                    <form id="quiz-mysql-crear" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Qué comando SQL crea una nueva base de datos?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q1" value="a"> <code>NEW DATABASE nombre;</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q1" value="b"> <code>CREATE DATABASE nombre;</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q1" value="c"> <code>MAKE DATABASE nombre;</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q1" value="d"> <code>CREATE DB nombre;</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. ¿Qué comando selecciona una base de datos para trabajar?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q2" value="a"> <code>USE nombre_bd;</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q2" value="b"> <code>SELECT nombre_bd;</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q2" value="c"> <code>OPEN nombre_bd;</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q2" value="d"> <code>CONNECT nombre_bd;</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. ¿Qué comando crea una nueva tabla?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q3" value="a"> <code>NEW TABLE nombre;</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q3" value="b"> <code>MAKE TABLE nombre;</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q3" value="c"> <code>CREATE TABLE nombre (...);</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q3" value="d"> <code>DEFINE TABLE nombre;</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. ¿Qué tipo de dato usarías para almacenar texto, como un nombre?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q4" value="a"> <code>INT</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q4" value="b"> <code>DECIMAL</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q4" value="c"> <code>VARCHAR(100)</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q4" value="d"> <code>BOOLEAN</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. ¿Qué tipo de dato usarías para almacenar un número entero?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q5" value="a"> <code>INT</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q5" value="b"> <code>TEXT</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q5" value="c"> <code>VARCHAR</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q5" value="d"> <code>CHAR</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. ¿Qué comando añade una nueva fila de datos a una tabla?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q6" value="a"> <code>ADD ROW ...</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q6" value="b"> <code>UPDATE ...</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q6" value="c"> <code>CREATE ROW ...</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q6" value="d"> <code>INSERT INTO ...</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. ¿Qué significa <code>PRIMARY KEY</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q7" value="a"> Es la columna más importante.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q7" value="b"> Es un identificador único para cada fila.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q7" value="c"> Es la primera columna de la tabla.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q7" value="d"> Es un tipo de dato.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. ¿Qué comando se usa para leer datos de una tabla?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q8" value="a"> <code>READ * FROM ...</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q8" value="b"> <code>GET * FROM ...</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q8" value="c"> <code>SELECT * FROM ...</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q8" value="d"> <code>FETCH * FROM ...</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. ¿Qué significa <code>VARCHAR(50)</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q9" value="a"> Un texto de exactamente 50 caracteres.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q9" value="b"> Un texto de longitud variable, hasta un máximo de 50 caracteres.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q9" value="c"> Un número de 50 dígitos.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q9" value="d"> Un error, el comando correcto es CHAR(50).</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Qué comando elimina una tabla (no la base de datos)?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q10" value="a"> <code>DELETE TABLE nombre;</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q10" value="b"> <code>REMOVE TABLE nombre;</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q10" value="c"> <code>DROP TABLE nombre;</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-crear-q10" value="d"> <code>ERASE TABLE nombre;</code></label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('mysql-crear')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-mysql-crear" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+            
+            <!-- ========= TEMA: MYSQL CONECTAR ========= -->
+            <div id="topic-mysql-conectar" class="topic-content">
+                <h2 class="text-4xl font-bold mb-6">MySQL: Conectar con Python</h2>
+                
+                <!-- Teoría -->
+                <section>
+                    <h3 class="text-2xl font-semibold mb-4 text-indigo-600">Teoría</h3>
+                    <p class="mb-4">
+                        Para conectar Python con una base de datos MySQL, necesitas una biblioteca (un "conector"). La más común es <code>mysql-connector-python</code>. (Debes instalarla primero con <code>pip install mysql-connector-python</code>).
+                    </p>
+                    <p class="mb-4">
+                        El flujo de trabajo en Python es:
+                    </p>
+                    <ol class="list-decimal list-inside mb-4 pl-4 space-y-2">
+                        <li>Importar la biblioteca: <code>import mysql.connector</code></li>
+                        <li>Establecer la conexión: <code>cnx = mysql.connector.connect(user='...', password='...', host='...', database='...')</code></li>
+                        <li>Crear un <strong>cursor</strong>: <code>cursor = cnx.cursor()</code>. El cursor es el objeto que ejecuta los comandos SQL.</li>
+                        <li>Ejecutar comandos: <code>cursor.execute("SELECT * FROM usuarios")</code></li>
+                        <li>Si ejecutas <code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code>, debes guardar los cambios con: <code>cnx.commit()</code>.</li>
+                        <li>Si ejecutas <code>SELECT</code>, obtienes los resultados con <code>cursor.fetchall()</code> (todos) o <code>cursor.fetchone()</code> (uno).</li>
+                        <li>Cerrar el cursor y la conexión: <code>cursor.close()</code> y <code>cnx.close()</code>.</li>
+                    </ol>
+                </section>
+
+                <!-- Ejemplo -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejemplo</h3>
+                    <p class="mb-4">Conectarse a la base de datos "mi_tienda" y consultar la tabla "usuarios" (asumiendo que el servidor MySQL se ejecuta localmente).</p>
+                    <pre class="bg-gray-200 p-4 rounded-md overflow-x-auto"><code class="language-python">
+import mysql.connector
+from mysql.connector import Error
+
+try:
+    # 1. Conectar (ajusta los datos de 'user' y 'password')
+    cnx = mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="tu_contraseña", # Cambia esto
+        database="mi_tienda"
+    )
+
+    if cnx.is_connected():
+        # 2. Crear cursor
+        cursor = cnx.cursor()
+
+        # 3. Ejecutar consulta
+        cursor.execute("SELECT nombre, email FROM usuarios")
+
+        # 4. Obtener resultados
+        resultados = cursor.fetchall()
+
+        print("Usuarios en la base de datos:")
+        for (nombre, email) in resultados:
+            print(f"- {nombre} ({email})")
+
+except Error as e:
+    print(f"Error al conectar a MySQL: {e}")
+
+finally:
+    # 5. Cerrar todo
+    if 'cnx' in locals() and cnx.is_connected():
+        cursor.close()
+        cnx.close()
+        print("Conexión cerrada.")
+                    </code></pre>
+                </section>
+
+                <!-- Ejercicio -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Ejercicio (Nivel Básico)</h3>
+                    <p class="mb-4">Asumiendo que ya tienes una conexión <code>cnx</code> y un <code>cursor</code>, escribe las dos líneas de código Python necesarias para insertar un nuevo usuario llamado 'Ana' con email 'ana@correo.com' en la tabla <code>usuarios</code> y guardar los cambios.</p>
+                </section>
+
+                <!-- Cuestionario -->
+                <section>
+                    <h3 class="text-2xl font-semibold mt-8 mb-4 text-indigo-600">Cuestionario: 'MySQL: Conectar Python'</h3>
+                    <form id="quiz-mysql-conectar" class="bg-white p-6 rounded-lg shadow-md">
+                        
+                        <div class="quiz-question">
+                            <p>1. ¿Qué se necesita para conectar Python a MySQL?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q1" value="a"> Solo la biblioteca <code>mysql</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q1" value="b"> Pandas.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q1" value="c"> Un conector, como <code>mysql-connector-python</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q1" value="d"> Tkinter.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>2. ¿Qué función se usa para establecer la conexión?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q2" value="a"> <code>mysql.connector.open(...)</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q2" value="b"> <code>mysql.connector.connect(...)</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q2" value="c"> <code>mysql.connector.start(...)</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q2" value="d"> <code>mysql.connector.new(...)</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>3. ¿Qué objeto se usa para ejecutar comandos SQL?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q3" value="a"> El objeto Conexión (<code>cnx</code>).</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q3" value="b"> El objeto Cursor (<code>cursor</code>).</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q3" value="c"> El objeto Resultado (<code>result</code>).</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q3" value="d"> El objeto <code>mysql</code>.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>4. ¿Qué método del cursor ejecuta una consulta SQL?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q4" value="a"> <code>cursor.run(...)</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q4" value="b"> <code>cursor.sql(...)</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q4" value="c"> <code>cursor.query(...)</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q4" value="d"> <code>cursor.execute(...)</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>5. Después de un <code>INSERT</code> o <code>UPDATE</code>, ¿qué comando debes llamar en la conexión (<code>cnx</code>) para guardar?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q5" value="a"> <code>cnx.save()</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q5" value="b"> <code>cnx.commit()</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q5" value="c"> <code>cnx.push()</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q5" value="d"> <code>cnx.execute()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>6. ¿Por qué es importante <code>cnx.commit()</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q6" value="a"> Para confirmar y guardar los cambios (<code>INSERT</code>, <code>UPDATE</code>) en la BD.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q6" value="b"> Para obtener los resultados de un <code>SELECT</code>.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q6" value="c"> Para cerrar la conexión.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q6" value="d"> Para conectarse a la base de datos.</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>7. ¿Qué método del cursor obtiene <strong>todos</strong> los resultados de un <code>SELECT</code>?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q7" value="a"> <code>cursor.get_all()</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q7" value="b"> <code>cursor.fetchall()</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q7" value="c"> <code>cursor.fetchone()</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q7" value="d"> <code>cursor.results()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>8. ¿Qué método obtiene solo <strong>una</strong> fila de resultados?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q8" value="a"> <code>cursor.fetchone()</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q8" value="b"> <code>cursor.fetchfirst()</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q8" value="c"> <code>cursor.getone()</code></label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q8" value="d"> <code>cursor.fetch()</code></label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>9. ¿Qué se debe hacer siempre al finalizar las operaciones?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q9" value="a"> Borrar la base de datos.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q9" value="b"> Reiniciar el servidor.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q9" value="c"> Cerrar el cursor y la conexión (<code>cursor.close()</code>, <code>cnx.close()</code>).</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q9" value="d"> Llamar a <code>cnx.commit()</code> (incluso para <code>SELECT</code>).</label>
+                        </div>
+
+                        <div class="quiz-question">
+                            <p>10. ¿Qué es la "inyección SQL"?</p>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q10" value="a"> Un tipo de error de conexión.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q10" value="b"> Un ataque donde se inserta código SQL malicioso en una consulta (se evita usando placeholders).</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q10" value="c"> El proceso de instalar el conector de MySQL.</label>
+                            <label class="quiz-option"><input type="radio" name="mysql-conectar-q10" value="d"> Un sinónimo de <code>INSERT INTO</code>.</label>
+                        </div>
+                        
+                        <button type="button" onclick="checkQuiz('mysql-conectar')" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-200">
+                            Corregir Cuestionario
+                        </button>
+                        <div id="quiz-result-mysql-conectar" class="mt-6 text-lg font-semibold"></div>
+                    </form>
+                </section>
+            </div>
+
+
+        </main>
+    </div>
+
+    <script>
+        // Objeto para almacenar las respuestas correctas de todos los cuestionarios
+        const correctAnswers = {
+            'if': {
+                'if-q1': 'b', 'if-q2': 'c', 'if-q3': 'b', 'if-q4': 'b', 'if-q5': 'c',
+                'if-q6': 'b', 'if-q7': 'b', 'if-q8': 'c', 'if-q9': 'd', 'if-q10': 'a'
+            },
+            'if-else': {
+                'if-else-q1': 'c', 'if-else-q2': 'b', 'if-else-q3': 'b', 'if-else-q4': 'b', 'if-else-q5': 'a',
+                'if-else-q6': 'c', 'if-else-q7': 'a', 'if-else-q8': 'a', 'if-else-q9': 'b', 'if-else-q10': 'b'
+            },
+            'if-elif-else': {
+                'if-elif-else-q1': 'b', 'if-elif-else-q2': 'c', 'if-elif-else-q3': 'c', 'if-elif-else-q4': 'b', 'if-elif-else-q5': 'b',
+                'if-elif-else-q6': 'a', 'if-elif-else-q7': 'c', 'if-elif-else-q8': 'c', 'if-elif-else-q9': 'a', 'if-elif-else-q10': 'd'
+            },
+            'for': {
+                'for-q1': 'b', 'for-q2': 'b', 'for-q3': 'b', 'for-q4': 'a', 'for-q5': 'c',
+                'for-q6': 'a', 'for-q7': 'b', 'for-q8': 'c', 'for-q9': 'a', 'for-q10': 'b'
+            },
+            'while': {
+                'while-q1': 'b', 'while-q2': 'c', 'while-q3': 'c', 'while-q4': 'a', 'while-q5': 'b',
+                'while-q6': 'b', 'while-q7': 'a', 'while-q8': 'b', 'while-q9': 'b', 'while-q10': 'c'
+            },
+            'listas': {
+                'listas-q1': 'c', 'listas-q2': 'a', 'listas-q3': 'c', 'listas-q4': 'd', 'listas-q5': 'b',
+                'listas-q6': 'c', 'listas-q7': 'b', 'listas-q8': 'b', 'listas-q9': 'c', 'listas-q10': 'b'
+            },
+            'funciones': {
+                'funciones-q1': 'b', 'funciones-q2': 'b', 'funciones-q3': 'b', 'funciones-q4': 'a', 'funciones-q5': 'c',
+                'funciones-q6': 'c', 'funciones-q7': 'b', 'funciones-q8': 'a', 'funciones-q9': 'b', 'funciones-q10': 'b'
+            },
+            'matplotlib': {
+                'matplotlib-q1': 'c', 'matplotlib-q2': 'b', 'matplotlib-q3': 'c', 'matplotlib-q4': 'a', 'matplotlib-q5': 'c',
+                'matplotlib-q6': 'a', 'matplotlib-q7': 'b', 'matplotlib-q8': 'a', 'matplotlib-q9': 'c', 'matplotlib-q10': 'b'
+            },
+            'pandas': {
+                'pandas-q1': 'b', 'pandas-q2': 'c', 'pandas-q3': 'd', 'pandas-q4': 'a', 'pandas-q5': 'a',
+                'pandas-q6': 'b', 'pandas-q7': 'c', 'pandas-q8': 'c', 'pandas-q9': 'a', 'pandas-q10': 'b'
+            },
+            'tkinter': {
+                'tkinter-q1': 'b', 'tkinter-q2': 'a', 'tkinter-q3': 'b', 'tkinter-q4': 'c', 'tkinter-q5': 'c',
+                'tkinter-q6': 'a', 'tkinter-q7': 'd', 'tkinter-q8': 'd', 'tkinter-q9': 'b', 'tkinter-q10': 'c'
+            },
+            'poo': {
+                'poo-q1': 'b', 'poo-q2': 'c', 'poo-q3': 'c', 'poo-q4': 'b', 'poo-q5': 'c',
+                'poo-q6': 'a', 'poo-q7': 'c', 'poo-q8': 'a', 'poo-q9': 'a', 'poo-q10': 'a'
+            },
+            'mysql-crear': {
+                'mysql-crear-q1': 'b', 'mysql-crear-q2': 'a', 'mysql-crear-q3': 'c', 'mysql-crear-q4': 'c', 'mysql-crear-q5': 'a',
+                'mysql-crear-q6': 'd', 'mysql-crear-q7': 'b', 'mysql-crear-q8': 'c', 'mysql-crear-q9': 'b', 'mysql-crear-q10': 'c'
+            },
+            'mysql-conectar': {
+                'mysql-conectar-q1': 'c', 'mysql-conectar-q2': 'b', 'mysql-conectar-q3': 'b', 'mysql-conectar-q4': 'd', 'mysql-conectar-q5': 'b',
+                'mysql-conectar-q6': 'a', 'mysql-conectar-q7': 'b', 'mysql-conectar-q8': 'a', 'mysql-conectar-q9': 'c', 'mysql-conectar-q10': 'b'
+            }
+        };
+
+        /**
+         * Muestra el contenido del tema seleccionado y oculta los demás.
+         * También actualiza el estado "active" en la navegación.
+         */
+        function showTopic(event, topicId) {
+            event.preventDefault(); // Evitar que el enlace recargue la página
+
+            // Ocultar todos los contenidos de temas
+            const topics = document.querySelectorAll('.topic-content');
+            topics.forEach(topic => {
+                topic.style.display = 'none';
+            });
+
+            // Mostrar el contenido del tema seleccionado
+            const selectedTopic = document.getElementById(topicId);
+            if (selectedTopic) {
+                selectedTopic.style.display = 'block';
+            }
+
+            // Actualizar enlaces activos en la navegación
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Opcional: Desplazarse al inicio del contenido
+            window.scrollTo(0, 0);
+        }
+
+        /**
+         * Corrige un cuestionario específico.
+         * @param {string} quizKey La clave del cuestionario (ej. 'if', 'if-else')
+         */
+        function checkQuiz(quizKey) {
+            const answers = correctAnswers[quizKey];
+            if (!answers) {
+                console.error("No se encontraron respuestas para el quiz: " + quizKey);
+                return;
+            }
+
+            const formId = `quiz-${quizKey}`;
+            const resultId = `quiz-result-${quizKey}`;
+            const form = document.getElementById(formId);
+            const resultDiv = document.getElementById(resultId);
+
+            if (!form || !resultDiv) {
+                console.error("No se encontró el formulario o el div de resultado para: " + quizKey);
+                return;
+            }
+
+            let score = 0;
+            const totalQuestions = Object.keys(answers).length;
+
+            // Iterar sobre las respuestas correctas para este quiz
+            for (const questionName in answers) {
+                const correctAnswer = answers[questionName];
+                const selectedOption = form.querySelector(`input[name="${questionName}"]:checked`);
+                
+                // Limpiar estilos previos
+                const labels = form.querySelectorAll(`input[name="${questionName}"]`);
+                labels.forEach(input => {
+                    input.parentElement.classList.remove('correct-answer', 'wrong-answer');
+                });
+
+                if (selectedOption) {
+                    const parentLabel = selectedOption.parentElement;
+                    if (selectedOption.value === correctAnswer) {
+                        score++;
+                        parentLabel.classList.add('correct-answer');
+                    } else {
+                        parentLabel.classList.add('wrong-answer');
+                        // También mostrar la correcta
+                        const correctLabel = form.querySelector(`input[name="${questionName}"][value="${correctAnswer}"]`).parentElement;
+                        correctLabel.classList.add('correct-answer');
+                    }
+                } else {
+                    // Si no se seleccionó nada, marcar la correcta
+                     const correctLabel = form.querySelector(`input[name="${questionName}"][value="${correctAnswer}"]`).parentElement;
+                     correctLabel.classList.add('correct-answer');
+                }
+            }
+
+            // Mostrar el resultado final
+            let resultMessage = `Tu puntuación: ${score} de ${totalQuestions}`;
+            if (score === totalQuestions) {
+                resultDiv.innerHTML = `<span class="correct-answer">${resultMessage}. ¡Excelente!</span>`;
+            } else {
+                resultDiv.innerHTML = `<span class="wrong-answer">${resultMessage}. Sigue practicando.</span>`;
+            }
+        }
+    </script>
+
+</body>
+</html>
